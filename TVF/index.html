@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="imagenes/fotos/1000281819.png">
+  <title>TVF Radio Escolar</title>
+  <style>
+    /* Reset y tipografía */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    html,body{height:100%}
+
+    /* Variables */
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --muted:#566270; --accent:#007bff; --glass:rgba(255,255,255,0.6); --radius:18px;
+    }
+
+    body{background:var(--bg);color:var(--muted);-webkit-font-smoothing:antialiased}
+
+    /* Header */
+    header{position:fixed;top:0;left:0;width:100%;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,0.05)}
+    header h1{font-size:18px;color:var(--accent);font-weight:800}
+    nav ul{display:flex;gap:18px;align-items:center;list-style:none}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav .dropdown{position:relative}
+    nav .dropdown-menu{position:absolute;top:36px;left:0;background:var(--card);padding:10px;border-radius:12px;box-shadow:0 6px 22px rgba(2,6,23,0.08);display:none;min-width:180px}
+    nav .dropdown:hover .dropdown-menu{display:block}
+    /* Layout */
+    .wrap{max-width:1200px;margin:120px auto;padding:26px}
+
+    /* Banner parallax */
+    .banner{height:260px;border-radius:20px;background-image:url("imagenes/fotos/1000281819.png");background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:white;font-size:34px;font-weight:800;box-shadow:0 8px 40px rgba(2,6,23,0.2);position:relative;overflow:hidden}
+    .banner::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.15))}
+    .banner .title{position:relative;z-index:2}
+
+    /* Sections */
+    section{margin-top:32px;background:var(--card);border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.04);animation:fadeUp .7s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(2,6,23,0.04);transition:transform .28s ease,box-shadow .28s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 14px 40px rgba(2,6,23,0.08)}
+    h2{color:#0b1720;margin-bottom:10px}
+    h3{color:#0b1720;margin-bottom:8px}
+    p,li{color:var(--muted);line-height:1.5}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* Slider */
+    .slider{position:relative;height:220px;border-radius:14px;overflow:hidden}
+    .slides{display:flex;height:100%;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+    .slide{min-width:100%;display:flex;align-items:center;justify-content:center;font-size:20px;color:white;padding:22px}
+    .slide-1{background:linear-gradient(90deg,var(--accent),#0056d6)}
+    .slide-2{background:linear-gradient(90deg,#f97316,#f43f5e)}
+    .slide-3{background:linear-gradient(90deg,#22c55e,#16a34a)}
+    .slider-controls{display:flex;gap:8px;position:absolute;right:12px;bottom:12px}
+    .dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,0.6);cursor:pointer}
+    .dot.active{background:white}
+
+    /* Extras */
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:30px;text-align:center;color:var(--muted);padding:20px}
+
+    /* Responsive tweaks */
+    @media(max-width:820px){header{padding:14px} .wrap{padding:16px;margin-top:100px} .banner{height:200px;font-size:26px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Radio Escolar IEFEBA</h1>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        </li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#institucion">Institución</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap" id="inicio">
+
+    <div class="banner" role="img" aria-label="Banner Radio Escolar">
+      <div class="title">TVF - Tu Voz Fernandista Uniendo Voces</div>
+    </div>
+
+    <!-- Equipo -->
+    <section id="equipo" aria-labelledby="equipo-title">
+      <h2 id="equipo-title">Equipo Principal</h2>
+      <p class="small">Conoce al equipo responsable de las transmisiones y producción.</p>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>🎙️ Locutores</h3><p>Sergio Sepúlveda<br>- Al dia con la musica<br>Alexa Ballestas<br>- Noticias Estudiantiles</p></div>
+        <div class="card"><h3>🎧 DJs</h3><p>Juan Esteban<br>— Sesiones y mezclas temáticas<br>Juan Sanabria<br>— Programas especiales.</p></div>
+        <div class="card"><h3>🗂️ Coordinadores</h3><p>Yomaria Contreras<br>— Coordinación general<br>Bertilnda Sands<br>— Docente a cargo.</p></div>
+        <div class="card"><h3>🎥 Producción</h3><p>Equipo de grabación, edición y postproducción: estudiantes y docentes guías.</p></div>
+        <div class="card"><h3>📝 Guionistas</h3><p>Neidelys Villadiego<br>- Guionista General</p></div>
+      </div>
+    </section>
+
+    <!-- Slider Eventos -->
+    <section id="eventos">
+      <h2>Eventos Destacados</h2>
+      <p class="small">Próximos eventos y actividades organizadas por la radio.</p>
+      <div style="margin-top:14px">
+        <div class="slider" id="events-slider" aria-roledescription="carousel">
+          <div class="slides" id="slides">
+            <div class="slide slide-1">🎤 English Day — 5 de Noviembre · Presentaciones y premiación</div>
+            <div class="slide slide-2">📡 Stands De la Independencia — Charlas y talleres para estudiantes</div>
+            <div class="slide slide-3">🏆 Premiaciones Anuales — Reconocimiento a programas y colaboraciones</div>
+          </div>
+          <div class="slider-controls" id="slider-dots"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;" class="grid">
+        <div class="card"><h3>Workshop: Técnicas de Radio</h3><p>Sesión práctica sobre locución y edición de audio. Inscripciones abiertas.</p></div>
+        <div class="card"><h3>Streaming en Vivo</h3><p>Cómo transmitir eventos deportivos y culturales desde la emisora.</p></div>
+        <div class="card"><h3>Encuentros con Invitados</h3><p>Entrevistas a docentes, exalumnos y expertos en comunicación.</p></div>
+      </div>
+    </section>
+
+    <!-- Premios -->
+    <section id="premios">
+      <h2>Premios y Reconocimientos</h2>
+      <p class="small">Distinciones internas y externas a la labor radial.</p>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>Mejor Programa Estudiantil</h3><p>Reconoce al programa con mayor impacto y calidad de contenido.</p></div>
+        <div class="card"><h3>Innovación en Medios</h3><p>Premio a nuevas propuestas tecnológicas y pedagógicas.</p></div>
+        <div class="card"><h3>Voz Destacada</h3><p>Reconocimiento a locutores con trayectoria y compromiso.</p></div>
+      </div>
+    </section>
+
+    <!-- Institución -->
+    <section id="institucion">
+      <h2>Información de la Institución</h2>
+      <p class="small">Datos, misión, visión y proyectos relacionados con la radio escolar.</p>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>📘 Historia</h3><p>Fundada en 2010, la institución ha promovido iniciativas de comunicación estudiantil desde hace décadas.</p></div>
+        <div class="card"><h3>🏫 Misión</h3><p>Formar estudiantes críticos, creativos y con habilidades comunicativas para la sociedad.</p></div>
+        <div class="card"><h3>🎯 Visión</h3><p>Ser un referente local en radio educativa y proyectos mediáticos innovadores.</p></div>
+        <div class="card"><h3>🔎 Valores</h3><p>Respeto, creatividad, responsabilidad, trabajo en equipo y compromiso social.</p></div>
+      </div>
+
+    </section>
+
+    <!-- Extras y Recursos -->
+    <section id="extras">
+      <h2>Extras</h2>
+      <p class="small">Recursos, playlists y materiales de apoyo para estudiantes.</p>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>🎵 Playlist Semanal</h3><p>Curaduría musical por los DJs de la emisora.</p></div>
+        <div class="card"><h3>🎤 Entrevistas</h3><p>Archivo con entrevistas destacadas de la temporada.</p></div>
+        <div class="card"><h3>🧰 Laboratorio de Audio</h3><p>Guías y tutoriales para editar y grabar contenido.</p></div>
+        <div class="card"><h3>📰 Boletín</h3><p>Boletín mensual con noticias del colegio y la radio.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Todos los derechos reservados a <a href="https://www.instagram.com/tvftuvoz_fernandista/?igsh=NTVyMHh2YmpnbWo4#">Radio Escolar IEFEBA</a>
+    </footer>
+
+  </main>
+
+  <script>
+    /* Slider automático con controles */
+    (function(){
+      const slides = document.getElementById('slides');
+      const dotsContainer = document.getElementById('slider-dots');
+      const total = slides.children.length;
+      let idx = 0;
+
+      function renderDots(){
+        for(let i=0;i<total;i++){
+          const d = document.createElement('div');
+          d.className='dot'+(i===0?' active':'');
+          d.dataset.index=i;
+          d.addEventListener('click',e=>{goTo(parseInt(e.target.dataset.index))});
+          dotsContainer.appendChild(d);
+        }
+      }
+
+      function goTo(i){idx = i; update();}
+      function update(){
+        slides.style.transform = 'translateX(' + (-idx*100) + '%)';
+        Array.from(dotsContainer.children).forEach((d,o)=>d.classList.toggle('active', o===idx));
+      }
+
+      function next(){ idx = (idx+1)%total; update(); }
+      renderDots();
+      setInterval(next, 3500);
+    })();
+  </script>
+</body>
+</html>
